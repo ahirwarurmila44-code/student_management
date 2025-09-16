@@ -1,5 +1,6 @@
 <?php
 require_once('auth_check.php');
+//check_login($_SESSION['user_id']);
 //mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 $stmt = $con->prepare("SELECT a.*,u.name AS student_name ,q.id AS quiz_id,q.title AS title, a.started_at AS start_time,
  a.submitted_at AS submit_time, a.correct_questions AS correct_ques, a.score AS score FROM attempts AS a 

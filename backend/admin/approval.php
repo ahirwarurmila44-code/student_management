@@ -1,5 +1,8 @@
 <?php
-include_once('../../db.php');
+require_once('../../auth_check.php');
+//check_login($_SESSION['user_id']);
+check_role("admin");
+
 $stmt = $con->prepare("SELECT * FROM users");
 $stmt->execute();
 $result = $stmt->get_result();
@@ -33,7 +36,7 @@ if($result->num_rows > 0){
                         <option value="teacher" '.$teacher.'>Teacher</option>
                     </select>
                     </td>
-                    <td><a class="btn btn-primary" href="view_user.php?id='.$row["id"].'" id="viewbtn">View</a>
+                    <td><a class="btn btn-primary" href="update_user.php?id='.$row["id"].'" id="Updatebtn">Edit</a>
                      <a class="btn btn-danger deletebtn" href="delete_user.php?id='.$row["id"].'" data-id="'.$row["id"].'">Delete</a>
                     </td>
                  </tr><br/>';

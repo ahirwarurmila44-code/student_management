@@ -1,51 +1,60 @@
 <?php
-include_once('db.php');
+session_start();
+require_once('db.php');
+if(isset($_SESSION['user_id']) ){
+    header('location:dashboard.php');
+    exit;
+}
+
 $error = [];
 
+
+
 if(isset($_POST['submit'])){
-$email = $_POST['email'] ?? '';
-$password = $_POST['password'] ?? '';
+    $email = $_POST['email'] ?? '';
+    $password = $_POST['password'] ?? '';
 
-if(empty($email)){
-    $error['email'] = "Enter email";
-}
+    if(empty($email)){
+        $error['email'] = "Enter email";
+    }
 
-if(empty($password)){
-    $error['password'] = "Enter password";
-}
+    if(empty($password)){
+        $error['password'] = "Enter password";
+    }
 
-if($email && !filter_var($email , FILTER_VALIDATE_EMAIL) ){
-    $error['email'] = "Valid email including @ enter.";
-}
+    if($email && !filter_var($email , FILTER_VALIDATE_EMAIL) ){
+        $error['email'] = "Valid email including @ enter.";
+    }
 
-if(empty($error)){
+    if(empty($error)){
 
-    $stmt = $con->prepare("SELECT * FROM users WHERE email= ?");
-    $stmt->bind_param("s",$email);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    $row = $result->fetch_assoc();
+        $stmt = $con->prepare("SELECT * FROM users WHERE email= ?");
+        $stmt->bind_param("s",$email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $row = $result->fetch_assoc();
 
-    if($row){
-        if(password_verify($password, $row['password'])){
+        if(!empty($row)){
+            
+            if(password_verify($password, $row['password'])){
 
-            if($row['status']==='pending'){
-                echo "<script>alert('Account is pending.');</script>";
-            exit;
-            }else{
-                $_SESSION['role'] = $row['roles'];
-                $_SESSION['user_id'] = $row['id'];
-                $_SESSION['user'] = $row['name'];
-                echo "<script>alert('Logged In successfully.');
-                        window.location.href = 'dashboard.php';
-                     </script>";
-                exit();
+                if($row['status']==='pending'){
+                    echo "<script>alert('Account is pending.');</script>";
+                exit;
+                }else{
+                    $_SESSION['role'] = $row['roles'];
+                    $_SESSION['user_id'] = $row['id'];
+                    $_SESSION['user'] = $row['name'];
+                    echo "<script>alert('Logged In successfully.');
+                            window.location.href = 'dashboard.php';
+                         </script>";
+                    exit;
+                }
             }
-        }
-    }        
- }else{
-    echo "<script>alert('Account not Found.');</script>";
- }
+        }        
+    }else{
+        echo "<script>alert('Account not Found.');</script>";
+    }
 }
 ?>
 <!DOCTYPE html>

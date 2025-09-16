@@ -1,5 +1,6 @@
 <?php
 require_once('../../auth_check.php');
+//check_login($_SESSION['user_id']);
 check_role("admin");
 
 if(!empty($_GET['id'])){
@@ -37,10 +38,12 @@ if($stmt->execute()){
                 <input type="hidden" name="id" value="<?=$row['id']??'' ?>" id="id">
             </div>
             <div class="inputDiv">
+                <label>Course Title</label>
                 <input type="text" name="title" value="<?=$row['title']?? '' ?>" class="title" id="title" placeholder="title">
                 <span class="Errtitle" id="Errtitle"></span>
             </div>
             <div class="inputDiv">
+                 <label>Course Description</label>
                 <textarea name="description" class="description" id="description" placeholder="Enter description Number"><?=$row['description'] ?? '' ?></textarea>
                 <span class="Errdescription" id="Errdescription"></span>
             </div>
@@ -58,7 +61,7 @@ $(document).ready(function(){
         var title = $('#title').val();
         var description = $('#description').val();
         var user_id = $('#user_id').val();
-        console.log(formdata);
+        //console.log(formdata);
         if(title==''){
             $('#Errtitle').text('title is required.').css('color','red');
         }

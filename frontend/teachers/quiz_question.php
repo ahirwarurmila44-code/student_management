@@ -1,5 +1,6 @@
 <?php 
-include_once('../../auth_check.php');
+require_once('../../auth_check.php');
+//check_login($_SESSION['user_id']);
 check_role("teacher");
 
    $error = [];
@@ -91,26 +92,32 @@ check_role("teacher");
                 <input type="hidden" name="user_id" class="user_id" id="user_id">
             </div>
             <div class="inputDiv">
+                <label>Enter Question</label>
                 <input type="text" name="question" class="question" id="question" placeholder="question">
                 <span style="color:red"><?=$error['question']??'';?></span>
             </div>
             <div class="inputDiv">
+                <label>Enter Option A</label>
                 <input type="text" name="option_a" class="option_a" id="option_a" placeholder="option_a">
                 <span style="color:red"><?=$error['option_a']??'';?></span>
             </div>
             <div class="inputDiv">
+                <label>Enter Option B</label>
                 <input type="text" name="option_b" class="option_b" id="option_b" placeholder="option_b">
                 <span style="color:red"><?=$error['option_b']??'';?></span>
             </div>
             <div class="inputDiv">
+                <label>Enter Option C</label>
                 <input type="text" name="option_c" class="option_c" id="option_c" placeholder="option_c">
                 <span style="color:red"><?=$error['option_c']??'';?></span>
             </div>
             <div class="inputDiv">
+                <label>Enter Option D</label>
                 <input type="text" name="option_d" class="option_d" id="option_d" placeholder="option_d">
                 <span style="color:red"><?=$error['option_d']??'';?></span>
             </div>
             <div class="inputDiv">
+                <label>Marks of question</label>
                 <input type="text" name="marks" class="marks" id="marks" placeholder="marks">
                 <span style="color:red"><?=$error['marks']??'';?></span>
             </div>

@@ -1,6 +1,7 @@
 <?php
-include_once('../../auth_check.php');
-check_role('teacher');
+require_once('../../auth_check.php');
+//check_login($_SESSION['user_id']);
+check_role("teacher");
 
 if(!empty($_GET['quiz_id'])){
 
@@ -26,7 +27,7 @@ if($stmt->execute()){
     $status = trim($_POST['status'])?? '0';
     $creator =  $_SESSION['user_id'] ;
     $course_id =  $_GET['course_id'] ?? '' ;
-    $quiz_id =  $_GET['quiz_id'] ;
+    $quiz_id =  $_GET['quiz_id'] ?? '' ;
 
     if( empty($title)){
         $error['title'] = "Enter title ";
@@ -101,26 +102,30 @@ if($stmt->execute()){
                 <input type="hidden" name="id" value="<?=$row['id']??'' ?>" class="id" >
             </div>
             <div class="inputDiv">
+                <label>Quiz Title</label>
                 <input type="text" name="title" value="<?=$row['title']??'' ?>" class="title" id="title" placeholder="title">
                 <span style="color:red"><?= $error['title']??'' ?></span>
             </div>
             <div class="inputDiv">
+                <label>Quiz Description</label>
                 <textarea name="description" class="description" id="description" placeholder="Enter description" ><?=$row['description']??'' ?></textarea>
                <span style="color:red"><?= $error['description']??'' ?></span>
             </div>
             <div class="inputDiv">
+                <label>How many questions</label>
                 <input type="text" name="question_no" value="<?=$row['question_no']??'' ?>" class="question_no" id="question_no" placeholder="How many question?">
                  <span style="color:red"><?= $error['question_no']??'' ?></span>
             </div>
             <div class="inputDiv">
+                <label>Total marks of quiz</label>
                 <input type="text" name="total_marks" value="<?=$row['total_marks']??'' ?>" class="total_marks" id="total_marks" placeholder="How much total marks?">
                <span style="color:red"><?= $error['total_marks']??'' ?></span>
             </div>
             <div class="inputDiv">
-                <select name="status" class="status" id="status" placeholder="Enter status ">
+                <select name="status" class="status" id="status" >
                     <option value="">Select Status</option>
-                    <option value="1" <?= ($row['status']== 1) ? 'selected':'' ?>>Active</option>
-                    <option value="0" <?= ($row['status']== 0) ? 'selected':'' ?>>Inactive</option>
+                    <option value="1" <?= (isset($row['status']) && $row['status']== '1') ? 'selected':'' ?>>Active</option>
+                    <option value="0" <?= (isset($row['status']) && $row['status']== '0') ? 'selected':'' ?>>Inactive</option>
                 </select>
                 <span style="color:red"><?= $error['status']??'' ?></span>
             </div>

@@ -1,9 +1,6 @@
 <?php
+//session_start();
 require_once("auth_check.php");
-if(!isset($_SESSION['user_id']) || !isset($_SESSION['role'])){
-    header('location:index.php');
-    exit();
-}
 
 ?>
 <!DOCTYPE html>

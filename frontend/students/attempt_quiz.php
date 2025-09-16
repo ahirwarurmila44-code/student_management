@@ -1,6 +1,8 @@
 <?php
-include_once('../../auth_check.php');
+require_once('../../auth_check.php');
+//check_login($_SESSION['user_id']);
 check_role("student");
+
 $quiz_id = $_GET['id'];
 $userId = $_SESSION['user_id'];
 

@@ -1,5 +1,8 @@
 <?php
 require_once('auth_check.php');
+//check_login($_SESSION['user_id']);
+
+
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
   $data = [];
   $Sdate = [];

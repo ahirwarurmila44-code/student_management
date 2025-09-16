@@ -1,3 +1,9 @@
+<?php
+require_once('../../auth_check.php');
+//check_login($_SESSION['user_id']);
+check_role("admin");
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -58,7 +64,10 @@ $(document).ready(function(){
     $("#courseTable").on('click', '.assignBtn', function(){
         let id = $(this).data('id');
         let assignTea = $(this).closest('tr').find(".assignTeacher").val();
-        let assignStu = $(this).closest('tr').find(".assignStudent").val();
+        let assignStu = [];
+       $(this).closest('tr').find(".assignStudentCheckbox").each(function(){
+         assignStu.push($(this).val());
+        });
         $.ajax({
         url:'../../backend/admin/assignCourse.php',
         method:'POST',

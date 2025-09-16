@@ -1,11 +1,9 @@
 <?php
+session_start();
 require_once('db.php');
-
-function check_login(){
-    if(!isset($_SESSION['user'])){
-        header('location:index.php');
-        exit;
-    }
+if(!isset($_SESSION['user_id']) ){
+    header('location:index.php');
+    exit;
 }
 
 function check_role($role){
@@ -17,3 +15,4 @@ function check_role($role){
     }
 }
 ?>
+

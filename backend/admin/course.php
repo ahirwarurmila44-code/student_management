@@ -1,5 +1,6 @@
 <?php
-include_once('../../auth_check.php');
+require_once('../../auth_check.php');
+//check_login($_SESSION['user_id']);
 check_role("admin");
 
 $teachers = [];
@@ -18,7 +19,7 @@ while($userRow = $users->fetch_assoc()){
         $students[] = $userRow;
     }
 }
-
+print_r($_SESSION['user_id']);
 $stmt = $con->prepare("SELECT * FROM courses WHERE created_by =?");
 $stmt->bind_param("i",$_SESSION['user_id']);
 $stmt->execute();
@@ -41,16 +42,16 @@ if($result->num_rows > 0){
                     }
                         '</select>
                     </td>';
-                   $data .= '<td>
-                            <select class="assignStudent" name="assignStudent" data-id="'.$row['id'].'">
-                            <option value="">Assign student</option>';
+                   $data .= '<td>';
+                            
+                             $studentArray = !empty($row['student_id']) ? explode(',', $row['student_id']) :[];
                      foreach($students as $student){
-                          $selectstu = ($teacher['id']===$row['teacher_id'])?'selected':'';
-                        $data .='<option value="'.$student['id'].'" '.$selectstu.'>'.$student["name"] .'</option>';
+                          $ischeckedstu = in_array($student['id'],$studentArray) ? 'checked':'';
+                         $data .='<label><input type="checkbox" class="assignStudentCheckbox" name="assignStudent"
+                         value="'.$student['id'].'" data-id="'.$row['id'].'" '.$ischeckedstu.'>'.$student['name'].'</label>';
                      }
                  
-                    '</select>
-                    </td>';
+                    '</td>';
                      
                    $data .='<td><button type="button" class="btn btn-primary assignBtn"  data-id="'.$row["id"].'">Assign</button>
                             <a class="btn btn-success editbtn" href="../../frontend/admin/add_course.php?id='.$row["id"].'" data-id="'.$row["id"].'">Edit</a>

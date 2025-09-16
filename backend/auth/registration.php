@@ -1,14 +1,45 @@
 <?php
-include_once('../../db.php');
+require_once('../../db.php');
+if(isset($_POST['submit']) && ($_SERVER['REQUEST_METHOD'] === 'POST')){
 
-$name = $_POST['name'] ?? '';
-$email = $_POST['email'] ?? '';
-$password = password_hash($_POST['password'], PASSWORD_BCRYPT) ?? '';
-$mobile = $_POST['mobile'] ?? '';
-$gender = $_POST['gender'] ?? '';
-
+    $name = $_POST['name'] ?? '';
+    $email = $_POST['email'] ?? '';
+    $password = password_hash($_POST['password'], PASSWORD_BCRYPT) ?? '';
+    $mobile = $_POST['mobile'] ?? '';
+    $gender = $_POST['gender'] ?? '';
 $error = [];
+ if(empty($name)){
+            $error['#Errname']= 'Name is required.';
+        }
 
+//         if(email==''){
+//             $('#Erremail').text('Email is required.').css('color','red');
+//         }else if(!emailRegex.test(email)){
+//             $('#Erremail').text('Enter valid Email .').css('color','red');
+//         }else{
+//             $('#Erremail').text('');
+//         }
+
+//         if(password==''){
+//             $('#Errpassword').text('Password is required.').css('color','red');
+//         }else{
+//             $('#Errpassword').text('');
+//         }
+
+//         if(mobile==''){
+//             $('#Errmobile').text('Mobile is required.').css('color','red');
+//         }
+//         else if(isNaN(mobile) || mobile.length>10){
+//             $('#Errmobile').text('Only 10 digits /numbers are allowed.').css('color','red');
+//         }else{
+//             $('#Errmobile').text('');
+//         }
+
+//         if(!gender){
+//             $('#Errgender').text('Gender is required.').css('color','red');
+//         }else{
+//             $('#Errgender').text('');
+//         }
 if(!empty($name) && !preg_match("/^[a-zA-Z0-9_]*$/", $name) ){
     $error['name'] = "Only Characters , numbers and underscore are allowed.";
 }
@@ -52,6 +83,8 @@ if(!empty($name) || !empty($email) || !empty($password) || !empty($mobile) || !e
    
 
 //echo json_encode(["status"=>"success"]);
+
+}
 
 
     

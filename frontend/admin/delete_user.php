@@ -1,7 +1,7 @@
 <?php
-include_once('../../auth_check.php');
-$role = $_SESSION['role'];
-check_role($_SESSION['role']);
+require_once('../../auth_check.php');
+//check_login($_SESSION['user_id']);
+check_role("admin");
 $userId = $_GET['id'];
 
 if($role ==='admin'){

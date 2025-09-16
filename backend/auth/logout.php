@@ -1,6 +1,6 @@
 <?php
-include_once('../../db.php');
-session_start();
+require_once('../../auth_check.php');
+//session_start();
 session_unset();
 session_destroy();
 

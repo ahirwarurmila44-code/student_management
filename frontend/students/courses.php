@@ -1,10 +1,12 @@
 <?php
 require_once('../../auth_check.php');
+//check_login($_SESSION['user_id']);
 check_role("student");
+
 $id = $_SESSION['user_id'];
 //$role = $_SESSION['role'];
 
-$stmt = $con->prepare("SELECT * FROM courses WHERE student_id =?");
+$stmt = $con->prepare("SELECT * FROM courses WHERE FIND_IN_SET( ?,student_id)");
 $stmt->bind_param("i",$id);
 $stmt->execute();
 $result = $stmt->get_result();

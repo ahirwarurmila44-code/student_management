@@ -1,7 +1,7 @@
 <?php
 require_once('../../auth_check.php');
-
-check_role('student');
+//check_login($_SESSION['user_id']);
+check_role("student");
 $course_id = $_GET['id'];
 
 $stmt = $con->prepare("SELECT * FROM quizzes WHERE course_id =?");
